@@ -1,39 +1,21 @@
-pipeline {
-    agent any
-    
-    stages {
-        stage('Build') {
-            steps {
-                echo 'Compilando aplicacion...'
-                bat 'mvn --version'
-                bat 'mvn clean compile'
-            }
-        }
-        
-        stage('Test') {
-            steps {
-                echo 'Ejecutando pruebas...'
-                bat 'mvn test'
-            }
-        }
-        
-        stage('Package') {
-            steps {
-                echo 'Generando JAR...'
-                bat 'mvn package -DskipTests'
-            }
-        }
+node {
+    stage('Build') {
+        echo 'Compilando aplicacion...'
+        bat 'mvn --version'
+        bat 'mvn clean compile'
     }
     
-    post {
-        always {
-            echo 'Pipeline completado'
-        }
-        success {
-            echo 'Pipeline ejecutado exitosamente'
-        }
-        failure {
-            echo 'Pipeline fallo - Revisar logs'
-        }
+    stage('Test') {
+        echo 'Ejecutando pruebas...'
+        bat 'mvn test'
+    }
+    
+    stage('Package') {
+        echo 'Generando JAR...'
+        bat 'mvn package -DskipTests'
+    }
+    
+    stage('Cleanup') {
+        echo 'Pipeline completado exitosamente'
     }
 }

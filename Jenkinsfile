@@ -1,31 +1,41 @@
 pipeline {
     agent any
     
-    tools {
-        maven 'Maven-3.9.6'
-        jdk 'JDK-17'
-    }
-    
     stages {
+        stage('Setup Maven') {
+            steps {
+                echo 'Descargando Maven...'
+                bat '''
+                    if not exist "maven" mkdir maven
+                    if not exist "maven\\apache-maven-3.9.6" (
+                        echo Descargando Maven 3.9.6...
+                        powershell -Command "Invoke-WebRequest -Uri 'https://archive.apache.org/dist/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.zip' -OutFile 'maven.zip'"
+                        powershell -Command "Expand-Archive -Path 'maven.zip' -DestinationPath 'maven' -Force"
+                        del maven.zip
+                    )
+                '''
+            }
+        }
+        
         stage('Build') {
             steps {
                 echo 'Compilando aplicacion...'
-                bat 'mvn --version'
-                bat 'mvn clean compile'
+                bat 'maven\\apache-maven-3.9.6\\bin\\mvn --version'
+                bat 'maven\\apache-maven-3.9.6\\bin\\mvn clean compile'
             }
         }
         
         stage('Test') {
             steps {
                 echo 'Ejecutando pruebas...'
-                bat 'mvn test'
+                bat 'maven\\apache-maven-3.9.6\\bin\\mvn test'
             }
         }
         
         stage('Package') {
             steps {
                 echo 'Generando JAR...'
-                bat 'mvn package -DskipTests'
+                bat 'maven\\apache-maven-3.9.6\\bin\\mvn package -DskipTests'
             }
         }
     }

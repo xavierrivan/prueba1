@@ -20,22 +20,34 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Compilando aplicacion...'
-                bat 'maven\\apache-maven-3.9.6\\bin\\mvn --version'
-                bat 'maven\\apache-maven-3.9.6\\bin\\mvn clean compile'
+                bat '''
+                    set JAVA_HOME=C:\\Program Files\\OpenLogic\\jdk-17.0.16.8-hotspot
+                    set PATH=%JAVA_HOME%\\bin;%PATH%
+                    maven\\apache-maven-3.9.6\\bin\\mvn --version
+                    maven\\apache-maven-3.9.6\\bin\\mvn clean compile
+                '''
             }
         }
         
         stage('Test') {
             steps {
                 echo 'Ejecutando pruebas...'
-                bat 'maven\\apache-maven-3.9.6\\bin\\mvn test'
+                bat '''
+                    set JAVA_HOME=C:\\Program Files\\OpenLogic\\jdk-17.0.16.8-hotspot
+                    set PATH=%JAVA_HOME%\\bin;%PATH%
+                    maven\\apache-maven-3.9.6\\bin\\mvn test
+                '''
             }
         }
         
         stage('Package') {
             steps {
                 echo 'Generando JAR...'
-                bat 'maven\\apache-maven-3.9.6\\bin\\mvn package -DskipTests'
+                bat '''
+                    set JAVA_HOME=C:\\Program Files\\OpenLogic\\jdk-17.0.16.8-hotspot
+                    set PATH=%JAVA_HOME%\\bin;%PATH%
+                    maven\\apache-maven-3.9.6\\bin\\mvn package -DskipTests
+                '''
             }
         }
     }

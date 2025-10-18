@@ -1,11 +1,6 @@
 pipeline {
     agent any
     
-    tools {
-        maven 'Maven-3.9.6'
-        jdk 'JDK-17'
-    }
-    
     stages {
         stage('Checkout') {
             steps {
@@ -16,15 +11,23 @@ pipeline {
         
         stage('Build') {
             steps {
-                echo 'Compilando y ejecutando pruebas...'
-                sh 'mvn clean compile test package'
+                echo 'Compilando aplicacion...'
+                bat 'mvn --version'
+                bat 'mvn clean compile'
             }
         }
         
-        stage('Archive') {
+        stage('Test') {
             steps {
-                echo 'Archivando JAR generado...'
-                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+                echo 'Ejecutando pruebas...'
+                bat 'mvn test'
+            }
+        }
+        
+        stage('Package') {
+            steps {
+                echo 'Generando JAR...'
+                bat 'mvn package -DskipTests'
             }
         }
     }

@@ -2,13 +2,6 @@ pipeline {
     agent any
     
     stages {
-        stage('Checkout') {
-            steps {
-                echo 'Obteniendo codigo fuente...'
-                checkout scm
-            }
-        }
-        
         stage('Build') {
             steps {
                 echo 'Compilando aplicacion...'
